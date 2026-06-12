@@ -1,0 +1,215 @@
+/* ---------------- SECTION ---------------- */
+
+.sticky,
+.outro {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.sticky {
+  background: #090909;
+}
+
+.outro {
+  background: linear-gradient(to bottom, #090909, #111);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.outro h1 {
+  color: rgba(245, 241, 232, 0.9);
+  text-transform: uppercase;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 0.9;
+}
+
+/* ---------------- SLIDER ---------------- */
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slides {
+  position: relative;
+  width: 500%;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+  transform: translateX(0);
+}
+
+.slide {
+  position: relative;
+  flex: 1;
+  height: 100%;
+}
+
+/* ---------------- IMAGE ---------------- */
+
+.img {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.img img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  will-change: transform;
+
+  transform: scale(1.35);
+
+  filter: brightness(0.75) contrast(1.05) saturate(0.85);
+
+  transition: 1.5s ease;
+}
+
+/* ---------------- TITLE ---------------- */
+
+.title {
+  position: relative;
+  width: max-content;
+  margin: 2rem;
+
+  height: 200px;
+
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+
+  z-index: 2;
+}
+
+.title h1 {
+  position: relative;
+
+  color: rgba(245, 241, 232, 0.95);
+
+  font-family: "Instrument Serif", serif;
+
+  text-transform: uppercase;
+
+  font-size: clamp(3rem, 7vw, 5.5rem);
+
+  font-weight: 700;
+
+  letter-spacing: -3px;
+
+  line-height: 0.9;
+
+  text-shadow:
+    0 0 25px rgba(255, 255, 255, 0.1),
+    0 0 60px rgba(255, 255, 255, 0.05);
+
+  will-change: transform;
+}
+
+/* ---------------- LENIS ---------------- */
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ================================================= */
+/* TABLET */
+/* ================================================= */
+
+@media (max-width: 1024px) {
+  .title {
+    margin: 1.5rem;
+    height: 140px;
+  }
+
+  .title h1 {
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .outro h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+}
+
+/* ================================================= */
+/* MOBILE */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .sticky,
+  .outro {
+    padding: 1rem;
+  }
+
+  .slides {
+    width: 500%;
+  }
+
+  .title {
+    margin: 1rem;
+    height: auto;
+  }
+
+  .title h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .outro h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+    letter-spacing: -1px;
+  }
+
+  .img img {
+    transform: scale(1.2);
+  }
+}
+
+/* ================================================= */
+/* SMALL MOBILE */
+/* ================================================= */
+
+@media (max-width: 480px) {
+  .sticky,
+  .outro {
+    min-height: 80vh;
+    padding: 0.75rem;
+  }
+
+  .title {
+    margin: 0.75rem;
+  }
+
+  .title h1 {
+    font-size: 1.8rem;
+    line-height: 1.05;
+  }
+
+  .outro h1 {
+    font-size: 1.8rem;
+    line-height: 1.1;
+  }
+
+  .img img {
+    transform: scale(1.1);
+  }
+}

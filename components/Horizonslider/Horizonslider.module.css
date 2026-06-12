@@ -1,0 +1,285 @@
+.horizontalSlider {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+  background: #090909;
+  overflow: hidden;
+}
+
+/* ================= LOGO ================= */
+
+.logo {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  z-index: 100;
+}
+
+.logo a {
+  text-decoration: none;
+  color: rgba(245, 241, 232, 0.9);
+
+  font-family: "Inter", sans-serif;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.15em;
+
+  transition: 0.3s;
+}
+
+.logo a:hover {
+  color: white;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100vh;
+
+  display: flex;
+  align-items: flex-start;
+
+  transform: rotate(-90deg) translate(-100%, 0);
+  transform-origin: left top;
+
+  padding: 1.5rem 3rem;
+
+  z-index: 100;
+
+  color: rgba(245, 241, 232, 0.75);
+
+  font-family: "Inter", sans-serif;
+}
+
+.sidebarItem:nth-child(1) {
+  flex: 2;
+}
+
+.sidebarItem:nth-child(2) {
+  flex: 2;
+
+  display: flex;
+
+  gap: 6rem;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  text-transform: uppercase;
+
+  font-family: "Instrument Serif", serif;
+
+  color: rgba(245, 241, 232, 0.95);
+
+  font-size: clamp(4rem, 8vw, 7.5rem);
+
+  line-height: 0.85;
+
+  letter-spacing: -3px;
+
+  margin-bottom: 4rem;
+
+  text-shadow:
+    0 0 30px rgba(255, 255, 255, 0.08),
+    0 0 60px rgba(255, 255, 255, 0.04);
+}
+
+/* ================= SLIDER ================= */
+
+.slider {
+  position: sticky;
+  top: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  perspective: 2000px;
+}
+
+/* ================= WRAPPER ================= */
+
+.sliderWrapper {
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+
+  gap: 140px;
+
+  padding: 0 650px;
+
+  transform: translateY(-50%);
+}
+
+/* ================= SLIDES ================= */
+
+.slide {
+  position: relative;
+
+  width: 520px;
+  height: 650px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background: #111;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+
+  transform-origin: center center;
+
+  will-change: transform;
+}
+
+.slide:nth-child(odd) {
+  margin-top: -60px;
+}
+
+.slide:nth-child(even) {
+  margin-top: 60px;
+}
+
+/* ================= IMAGES ================= */
+
+.slide img {
+  position: absolute;
+
+  width: 125%;
+  height: 125%;
+
+  top: -12.5%;
+  left: -12.5%;
+
+  object-fit: cover;
+
+  will-change: transform;
+
+  filter: brightness(0.75) contrast(1.05) saturate(0.9);
+
+  transition: 1.2s ease;
+}
+
+.slide:hover img {
+  filter: brightness(0.95) contrast(1.1) saturate(1);
+}
+
+/* ================================================= */
+/* LARGE TABLETS */
+/* ================================================= */
+
+@media (max-width: 1200px) {
+  .header {
+    font-size: 5rem;
+  }
+
+  .sliderWrapper {
+    gap: 80px;
+    padding: 0 350px;
+  }
+
+  .slide {
+    width: 340px;
+    height: 450px;
+  }
+}
+
+/* ================================================= */
+/* TABLETS */
+/* ================================================= */
+
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+
+  .header {
+    font-size: 4rem;
+    text-align: center;
+  }
+
+  .sliderWrapper {
+    gap: 60px;
+    padding: 0 220px;
+  }
+
+  .slide {
+    width: 300px;
+    height: 400px;
+  }
+}
+
+/* ================================================= */
+/* MOBILE */
+/* ================================================= */
+
+@media (max-width: 768px) {
+  .logo {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .header {
+    font-size: 3rem;
+    letter-spacing: -1px;
+  }
+
+  .sliderWrapper {
+    gap: 40px;
+    padding: 0 120px;
+  }
+
+  .slide {
+    width: 240px;
+    height: 320px;
+    border-radius: 18px;
+  }
+
+  .slide:nth-child(odd),
+  .slide:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* ================================================= */
+/* SMALL MOBILE */
+/* ================================================= */
+
+@media (max-width: 480px) {
+  .header {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .sliderWrapper {
+    gap: 25px;
+    padding: 0 80px;
+  }
+
+  .slide {
+    width: 180px;
+    height: 250px;
+  }
+
+  .logo a {
+    font-size: 0.75rem;
+  }
+}

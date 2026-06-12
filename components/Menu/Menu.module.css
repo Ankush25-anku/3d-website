@@ -1,0 +1,559 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+
+  background:
+    linear-gradient(rgba(5, 5, 5, 0.4), rgba(5, 5, 5, 0.7)),
+    url("/hero.jpg") no-repeat center center;
+
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.65));
+
+  z-index: 0;
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+
+  width: min(90%, 900px);
+  text-align: center;
+
+  color: var(--foreground);
+
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 10vw, 12rem);
+  font-weight: 500;
+  line-height: 0.8;
+
+  text-shadow:
+    0 0 30px rgba(255, 255, 255, 0.15),
+    0 0 60px rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------- NAV ---------------- */
+
+.nav {
+  position: fixed;
+  width: 100%;
+  padding: clamp(1rem, 2vw, 2rem);
+
+  display: flex;
+  align-items: center;
+
+  z-index: 100;
+
+  backdrop-filter: blur(30px);
+
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent);
+}
+
+.nav > div {
+  flex: 1;
+}
+
+.nav .nav-logo {
+  display: flex;
+  justify-content: center;
+}
+
+.nav .nav-logo a {
+  width: 8rem;
+
+  text-align: center;
+
+  color: rgba(245, 241, 232, 0.8);
+
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav .nav-cta {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav .nav-cta a {
+  font-family: "Instrument Serif", serif;
+
+  padding: 0.75rem 1.25rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  backdrop-filter: blur(20px);
+
+  transition: 0.4s;
+}
+
+.nav .nav-cta a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ---------------- HAMBURGER ---------------- */
+
+.nav .nav-toggle-btn {
+  width: 60px;
+  height: 60px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+
+  cursor: pointer;
+
+  border-radius: 100px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background: rgba(255, 255, 255, 0.03);
+
+  backdrop-filter: blur(20px);
+}
+
+.nav .nav-toggle-btn span {
+  width: 100%;
+  height: 1.5px;
+
+  background: rgba(245, 241, 232, 0.85);
+
+  will-change: transform;
+}
+
+/* ---------------- MENU ---------------- */
+
+.menu {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100svh;
+
+  overflow: hidden;
+
+  z-index: 90;
+
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.menu.active {
+  visibility: visible;
+  pointer-events: all;
+}
+
+.menu .menu-items-col a {
+  opacity: 0;
+  transform: translateY(100px);
+}
+
+/* ---------------- MENU BG ---------------- */
+
+.menu .menu-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.menu .menu-bg-left,
+.menu .menu-bg-right {
+  position: absolute;
+
+  width: 50%;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.menu .menu-bg-left {
+  left: 0;
+}
+
+.menu .menu-bg-right {
+  right: 0;
+}
+
+.menu .menu-bg-left-inner,
+.menu .menu-bg-right-inner {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  will-change: transform;
+}
+
+.menu .menu-bg-left-inner {
+  background: linear-gradient(135deg, #080808, #111111);
+
+  transform-origin: 100% 50%;
+  transform: rotate(180deg) scale(2);
+}
+
+.menu .menu-bg-right-inner {
+  background: linear-gradient(135deg, #121212, #1a1a1a);
+
+  transform-origin: 0% 50%;
+  transform: rotate(-180deg) scale(2);
+}
+
+/* ---------------- MENU ITEMS ---------------- */
+
+.menu .menu-items {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+}
+
+.menu .menu-items-col {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 2rem;
+}
+
+.menu .menu-items-col a {
+  color: rgba(245, 241, 232, 0.85);
+
+  transition: 0.4s;
+}
+
+.menu .menu-items-col a:hover {
+  color: white;
+
+  transform: translateX(10px);
+}
+
+.menu .menu-items-col:nth-child(1) a {
+  text-transform: uppercase;
+
+  font-size: clamp(1.5rem, 2.5vw, 4rem);
+
+  line-height: 1.1;
+
+  font-family: "Inter", sans-serif;
+}
+
+.menu .menu-items-col:nth-child(2) a {
+  font-family: "Instrument Serif", serif;
+
+  font-size: clamp(1.65rem, 2.75vw, 3rem);
+
+  line-height: 1.2;
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.menu .menu-footer {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  padding: 2rem;
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.menu .menu-footer-col {
+  display: flex;
+  gap: 2rem;
+}
+
+.menu .menu-footer a,
+.menu .menu-footer p {
+  font-size: 0.75rem;
+
+  text-transform: uppercase;
+
+  color: rgba(245, 241, 232, 0.7);
+}
+
+.menu a .line,
+.menu p .line {
+  position: relative;
+
+  transform: translateY(110%);
+
+  will-change: transform;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media (max-width: 1000px) {
+  .nav {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .nav .nav-toggle {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .nav .nav-logo {
+    justify-content: flex-start;
+  }
+
+  .nav .nav-logo a {
+    text-align: left;
+  }
+
+  .nav .nav-cta {
+    display: none;
+  }
+
+  .menu .menu-bg-right {
+    display: none;
+  }
+
+  .menu .menu-bg-left {
+    width: 100%;
+  }
+
+  .menu .menu-items {
+    padding: 6rem 2rem;
+
+    flex-direction: column-reverse;
+
+    gap: 4rem;
+  }
+
+  .menu .menu-items-col {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .menu .menu-items-col:nth-child(1) {
+    justify-content: flex-start;
+  }
+
+  .menu .menu-items-col:nth-child(2) {
+    justify-content: flex-end;
+  }
+
+  .menu .menu-footer {
+    padding: 2rem;
+  }
+
+  .menu .menu-footer-col {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+/* ================= TABLET ================= */
+
+@media screen and (max-width: 1000px) {
+  .nav {
+    padding: 1.5rem;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .nav .nav-toggle {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .nav .nav-logo {
+    justify-content: flex-start;
+  }
+
+  .nav .nav-logo a {
+    text-align: left;
+    width: auto;
+    font-size: 0.8rem;
+  }
+
+  .nav .nav-cta {
+    display: none;
+  }
+
+  .hero h1 {
+    width: 80%;
+    font-size: clamp(3rem, 12vw, 7rem);
+    line-height: 0.9;
+  }
+
+  .menu .menu-bg-right {
+    display: none;
+  }
+
+  .menu .menu-bg-left {
+    width: 100%;
+  }
+
+  .menu .menu-items {
+    padding: 7rem 2rem 3rem;
+    flex-direction: column-reverse;
+    gap: 3rem;
+  }
+
+  .menu .menu-items-col {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .menu .menu-items-col:nth-child(1) {
+    justify-content: flex-start;
+  }
+
+  .menu .menu-items-col:nth-child(2) {
+    justify-content: flex-end;
+  }
+
+  .menu .menu-footer {
+    padding: 1.5rem 2rem;
+  }
+
+  .menu .menu-footer-col {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media screen and (max-width: 768px) {
+  .nav {
+    padding: 1rem;
+  }
+
+  .nav .nav-toggle-btn {
+    width: 52px;
+    height: 52px;
+    padding: 16px;
+  }
+
+  .hero {
+    height: 90vh;
+  }
+
+  .hero h1 {
+    width: 90%;
+    font-size: clamp(2.5rem, 15vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .menu .menu-items {
+    padding: 6rem 1.5rem 2rem;
+    gap: 2rem;
+  }
+
+  .menu .menu-items-col {
+    gap: 0.75rem;
+  }
+
+  .menu .menu-items-col:nth-child(1) a {
+    font-size: clamp(1.3rem, 8vw, 2.5rem);
+  }
+
+  .menu .menu-items-col:nth-child(2) a {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+  }
+
+  .menu .menu-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .menu .menu-footer-col {
+    gap: 0.25rem;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media screen and (max-width: 480px) {
+  .nav {
+    padding: 1rem;
+  }
+
+  .nav .nav-logo a {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nav .nav-toggle-btn {
+    width: 46px;
+    height: 46px;
+    padding: 14px;
+  }
+
+  .hero {
+    height: 80vh;
+  }
+
+  .hero h1 {
+    width: 95%;
+    font-size: clamp(2rem, 14vw, 3.8rem);
+    line-height: 1;
+  }
+
+  .menu .menu-items {
+    padding: 5rem 1rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .menu .menu-items-col {
+    gap: 0.5rem;
+  }
+
+  .menu .menu-items-col:nth-child(1) a {
+    font-size: 1.5rem;
+  }
+
+  .menu .menu-items-col:nth-child(2) a {
+    font-size: 1.2rem;
+  }
+
+  .menu .menu-footer {
+    padding: 1rem;
+  }
+
+  .menu .menu-footer a,
+  .menu .menu-footer p {
+    font-size: 0.65rem;
+  }
+}

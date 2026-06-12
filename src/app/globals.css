@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Main Colors */
+  --background: #050505;
+  --surface: #0d0d0d;
+  --surface-2: #141414;
+
+  /* Text */
+  --foreground: #f5f1e8;
+  --secondary-text: rgba(245, 241, 232, 0.65);
+
+  /* Accent */
+  --accent: #c5a46d;
+  --accent-light: #d8bb8a;
+
+  /* Menu */
+  --base-100: #f5f1e8;
+  --base-200: #111111;
+  --base-300: #181818;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+
+  /* Glass */
+  --glass: rgba(255, 255, 255, 0.03);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  font-family: var(--font-instrument-sans);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Links */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Images */
+
+img {
+  width: 100%;
+  display: block;
+}
+
+/* Paragraphs */
+
+p {
+  line-height: 1.4;
+  color: var(--secondary-text);
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--foreground);
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+}
+
+/* Sections */
+
+section {
+  position: relative;
+  width: 100%;
+}
+
+/* Buttons */
+
+button {
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+/* Selection */
+
+::selection {
+  background: var(--accent);
+  color: black;
 }
